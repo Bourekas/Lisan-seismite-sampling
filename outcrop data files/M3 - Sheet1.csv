@@ -1,0 +1,19 @@
+Outcrop number,Date,Coordinates,Path discription,,,,
+M3,4.4.2025,"31.3225794, 35.3740232",13.5 m away from M2,,,,
+Section number 1,,,,,,,
+Thickness (cm),"Type of pack 
+(lamina (L) or seismite number (S.n))",L (lamina/cm),B/D,Vorticity (0-4),"Dip of constraining layer
+(deg)",Length (cm),Avg.Vergence (deg)
+17,L,11,-,-,-,-,-
+3,S.216,-,-,3,-,-,-
+13,L,12,-,-,-,-,-
+1.4,S.217,-,-,-,-,-,-
+0.8,L,4,-,-,-,-,-
+2,S.218,-,-,3,-,-,-
+3.5,L,11,-,-,-,-,-
+4,S.219,-,-,3,-,-,-
+4.6,L,14,-,-,-,-,-
+13,S.220,-,-,4,-,-,-
+1.8,L,2,-,-,-,-,-
+13.5,S.221,-,-,3,-,-,-
+14.5,L,20,-,-,-,-,-
