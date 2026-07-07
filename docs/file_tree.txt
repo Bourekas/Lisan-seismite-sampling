@@ -1,0 +1,219 @@
+LICENSE
+data/horizontal_sections/Horizontal section - A1.csv
+data/horizontal_sections/Horizontal section - A10.csv
+data/horizontal_sections/Horizontal section - A2.csv
+data/horizontal_sections/Horizontal section - A3.csv
+data/horizontal_sections/Horizontal section - A4.csv
+data/horizontal_sections/Horizontal section - A5.csv
+data/horizontal_sections/Horizontal section - A6.csv
+data/horizontal_sections/Horizontal section - A7.csv
+data/horizontal_sections/Horizontal section - A8.csv
+data/horizontal_sections/Horizontal section - A9.csv
+data/horizontal_sections/Horizontal section - B1.csv
+data/horizontal_sections/Horizontal section - B10.csv
+data/horizontal_sections/Horizontal section - B11.csv
+data/horizontal_sections/Horizontal section - B12.csv
+data/horizontal_sections/Horizontal section - B14.csv
+data/horizontal_sections/Horizontal section - B2.csv
+data/horizontal_sections/Horizontal section - B3.csv
+data/horizontal_sections/Horizontal section - B4.csv
+data/horizontal_sections/Horizontal section - B5.csv
+data/horizontal_sections/Horizontal section - B6.csv
+data/horizontal_sections/Horizontal section - B7.csv
+data/horizontal_sections/Horizontal section - B8.csv
+data/horizontal_sections/Horizontal section - B9.csv
+data/horizontal_sections/Horizontal section - C1.csv
+data/horizontal_sections/Horizontal section - C10.csv
+data/horizontal_sections/Horizontal section - C2.csv
+data/horizontal_sections/Horizontal section - C3.csv
+data/horizontal_sections/Horizontal section - C4.csv
+data/horizontal_sections/Horizontal section - C5.csv
+data/horizontal_sections/Horizontal section - C6.csv
+data/horizontal_sections/Horizontal section - C7.csv
+data/horizontal_sections/Horizontal section - C8.csv
+data/horizontal_sections/Horizontal section - C9.csv
+data/horizontal_sections/Horizontal section 1_1_V3 - Sheet1.csv
+data/horizontal_sections/Horizontal section 1_2_V3 - Sheet1.csv
+data/outcrop_data_files/Copy of outcrop 5 full - Sheet1.csv
+data/outcrop_data_files/ICDP_5017_1__A_59_1-61_4-BGU-CGU - Sheet1.csv
+data/outcrop_data_files/M1 - Sheet1.csv
+data/outcrop_data_files/M2 - Sheet1.csv
+data/outcrop_data_files/M3 - Sheet1.csv
+data/outcrop_data_files/M4 - Sheet1.csv
+data/outcrop_data_files/M5 - Sheet1.csv
+data/outcrop_data_files/M6 - Sheet1.csv
+data/outcrop_data_files/copy fo outcrop 11 full - Sheet1.csv
+data/outcrop_data_files/copy of full outcrop 8 - Sheet1.csv
+data/outcrop_data_files/copy of outcrop 10 full - Sheet1.csv
+data/outcrop_data_files/copy of outcrop 12 full - Sheet1.csv
+data/outcrop_data_files/copy of outcrop 13 full - Sheet1.csv
+data/outcrop_data_files/copy of outcrop 14 full - Sheet1.csv
+data/outcrop_data_files/copy of outcrop 6 full - Sheet1.csv
+data/outcrop_data_files/copy of outcrop 7 full - Sheet1.csv
+data/outcrop_data_files/copy of outcrop9 full  - Sheet1.csv
+data/outcrop_data_files/outcrop 4 - Sheet1.csv
+data/outcrop_data_files/outcrop1 - Sheet1.csv
+data/outcrop_data_files/outcrop15 - Sheet1.csv
+data/outcrop_data_files/outcrop16 - Sheet1.csv
+data/outcrop_data_files/outcrop2 - Sheet1.csv
+data/outcrop_data_files/outcrop3 - Sheet1.csv
+docs/file_tree.txt
+docs/removed_duplicates.txt
+docs/rename_log.csv
+figures/archive/correlation_vs_distance/Figure_1.png
+figures/archive/correlation_vs_distance/cc_vs_distance_from_fault(from west of boundary of the DST).png
+figures/archive/correlation_vs_distance/cc_vs_distance_from_fault.png
+figures/archive/correlation_vs_distance/cc_vs_distance_from_fault_linear_fit.png
+figures/archive/correlation_vs_distance/cc_vs_distance_from_faultfor DSTEAST.png
+figures/archive/correlation_vs_distance/combined_angle_000deg.png
+figures/archive/correlation_vs_distance/combined_angle_010deg.png
+figures/archive/correlation_vs_distance/combined_angle_020deg.png
+figures/archive/correlation_vs_distance/combined_angle_030deg.png
+figures/archive/correlation_vs_distance/combined_angle_040deg.png
+figures/archive/correlation_vs_distance/combined_angle_050deg.png
+figures/archive/correlation_vs_distance/combined_angle_060deg.png
+figures/archive/correlation_vs_distance/combined_angle_070deg.png
+figures/archive/correlation_vs_distance/combined_angle_080deg.png
+figures/archive/correlation_vs_distance/combined_angle_090deg.png
+figures/archive/correlation_vs_distance/combined_angle_100deg.png
+figures/archive/correlation_vs_distance/combined_angle_110deg.png
+figures/archive/correlation_vs_distance/combined_angle_120deg.png
+figures/archive/correlation_vs_distance/combined_angle_130deg.png
+figures/archive/correlation_vs_distance/combined_angle_140deg.png
+figures/archive/correlation_vs_distance/combined_angle_150deg.png
+figures/archive/correlation_vs_distance/combined_angle_160deg.png
+figures/archive/correlation_vs_distance/combined_angle_170deg.png
+figures/archive/correlation_vs_distance/combined_angle_180deg.png
+figures/archive/correlation_vs_distance/combined_angle_190deg.png
+figures/archive/correlation_vs_distance/combined_angle_200deg.png
+figures/archive/correlation_vs_distance/combined_angle_210deg.png
+figures/archive/correlation_vs_distance/combined_angle_220deg.png
+figures/archive/correlation_vs_distance/combined_angle_230deg.png
+figures/archive/correlation_vs_distance/combined_angle_240deg.png
+figures/archive/correlation_vs_distance/combined_angle_250deg.png
+figures/archive/correlation_vs_distance/combined_angle_260deg.png
+figures/archive/correlation_vs_distance/combined_angle_270deg.png
+figures/archive/correlation_vs_distance/combined_angle_280deg.png
+figures/archive/correlation_vs_distance/combined_angle_290deg.png
+figures/archive/correlation_vs_distance/combined_angle_300deg.png
+figures/archive/correlation_vs_distance/combined_angle_310deg.png
+figures/archive/correlation_vs_distance/combined_angle_320deg.png
+figures/archive/correlation_vs_distance/combined_angle_330deg.png
+figures/archive/correlation_vs_distance/combined_angle_340deg.png
+figures/archive/correlation_vs_distance/combined_angle_350deg.png
+figures/archive/correlation_vs_distance/combined_cc_and_events_vs_distance.png
+figures/archive/correlation_vs_distance/cross_correlation_boxcar_matrix_forMaWITHNUMBERSxCCC(best_lag).png
+figures/archive/correlation_vs_distance/cross_correlation_boxcar_matrix_forMaxCCC(best_lag).png
+figures/archive/correlation_vs_distance/dfdfdfdfdfd.png
+figures/archive/correlation_vs_distance/distance_vs_ccc_boxcar_realcoords.png
+figures/archive/correlation_vs_distance/grid_all_angles.png
+figures/archive/correlation_vs_distance/grid_all_angles_with_dual_y_axes.png
+figures/archive/correlation_vs_distance/meanVsdistance.png
+figures/archive/correlation_vs_distance/mean_events_vs_distance.png
+figures/archive/correlation_vs_distance/meandistanceZOOM.png
+figures/archive/correlation_vs_distance/meaneventsper1000yearswith0.00053sr.png
+figures/archive/correlation_vs_distance/mode_deformation_vs_distance.png
+figures/archive/correlation_vs_distance/only_M_outcrops/cross_correlation_boxcar_matrix_forMaxCCC(best_lag).png
+figures/archive/correlation_vs_distance/only_M_outcrops/distance_vs_ccc_boxcar_for all M outcrops.png
+figures/archive/correlation_vs_distance/only_M_outcrops/distance_vs_ccc_for M outcrops .png
+figures/archive/correlation_vs_distance/only_M_outcrops/outplot_M1_-_Sheet1.csv.png
+figures/archive/correlation_vs_distance/only_M_outcrops/outplot_M2_-_Sheet1.csv.png
+figures/archive/correlation_vs_distance/only_M_outcrops/outplot_M3_-_Sheet1.csv.png
+figures/archive/correlation_vs_distance/only_M_outcrops/outplot_M4_-_Sheet1.csv.png
+figures/archive/correlation_vs_distance/only_M_outcrops/outplot_M5_-_Sheet1.csv.png
+figures/archive/correlation_vs_distance/only_M_outcrops/outplot_M6_-_Sheet1.csv.png
+figures/archive/correlation_vs_distance/radilapolot2.png
+figures/archive/correlation_vs_distance/recurrence_time_by_deformation_level_with_fits.png
+figures/archive/correlation_vs_distance/recurrence_time_distribution_with_fits.png
+figures/archive/correlation_vs_distance/rose_mean_dominant_dd_vs_angle.png
+figures/archive/correlation_vs_distance/rose_slope_cc_vs_distance.png
+figures/archive/correlation_vs_distance/rose_slope_events_vs_distance.png
+figures/archive/correlation_vs_distance/sorted_distance_vs_cc.png
+figures/archive/icdp_5017/EVENTS_PER1KYR_FINAL.png
+figures/archive/icdp_5017/allDDsReccurance.png
+figures/archive/icdp_5017/allseismitesRECCURANCE.png
+figures/archive/icdp_5017/alpha fitiing logarithmic final .png
+figures/archive/icdp_5017/alpha fitted WITH CORRECT NUMBER OF LAYERS!!!!!!.png
+figures/archive/icdp_5017/alpha fitting to the core.png
+figures/archive/icdp_5017/cccicdp.png
+figures/archive/icdp_5017/core hit for the avg probability .png
+figures/archive/icdp_5017/core probabilities for all alphas and L=1000.png
+figures/archive/icdp_5017/core_vs_outcrops_correlation.png
+figures/archive/icdp_5017/events per 1kyr.png
+figures/archive/icdp_5017/icdpFFT.png
+figures/archive/icdp_5017/icdpbox.png
+figures/archive/icdp_5017/icdpcompressedbox.png
+figures/archive/icdp_5017/mean_events_per_outcrop.png
+figures/archive/icdp_5017/n=106.png
+figures/archive/icdp_5017/n=151.png
+figures/archive/icdp_5017/numberof hits in ICDP 5017.png
+figures/archive/icdp_5017/outcrop_10.png
+figures/archive/icdp_5017/outcrop_10_full.png
+figures/archive/icdp_5017/outcrop_11.png
+figures/archive/icdp_5017/outcrop_11_full.png
+figures/archive/icdp_5017/outcrop_12.png
+figures/archive/probabilistic_linear_regression_model/all.png
+figures/archive/probabilistic_linear_regression_model/all_model_components_corrected.png
+figures/archive/probabilistic_linear_regression_model/binom.png
+figures/archive/probabilistic_linear_regression_model/binomial.png
+figures/archive/probabilistic_linear_regression_model/linear_model_weights_with_icdp.png
+figures/archive/probabilistic_linear_regression_model/linear_regression_R2_0849_without_icdp.png
+figures/archive/probabilistic_linear_regression_model/linear_regression_R2_0858_with_icdp.png
+figures/archive/probabilistic_linear_regression_model/linear_regression_fit_quality_R2_0913.png
+figures/archive/probabilistic_linear_regression_model/missed_vs_found.png
+figures/archive/probabilistic_linear_regression_model/model_fit_with_icdp.png
+figures/archive/probabilistic_linear_regression_model/model_fit_without_icdp.png
+figures/archive/probabilistic_linear_regression_model/model_vs_observed.png
+figures/archive/probabilistic_linear_regression_model/n2.png
+figures/archive/probabilistic_linear_regression_model/predicted_vs_observed_final.png
+figures/archive/probabilistic_linear_regression_model/seismite_count_law.png
+figures/archive/sd_card_outputs/orbital_simulation.mp4
+figures/archive/sd_card_outputs/outcrop_4_box_time_sirese.png
+figures/archive/sd_card_outputs/outcrop_4_delta_time.png
+figures/archive/sd_card_outputs/power4.png
+figures/archive/sd_card_outputs/power_1.png
+figures/archive/sd_card_outputs/power_2.png
+figures/archive/sd_card_outputs/power_3.png
+figures/archive/sd_card_outputs/recurrance_times_outcrops_1_4.png
+figures/archive/sd_card_outputs/spectral_4.png
+figures/archive/sd_card_outputs/thick_1.png
+figures/archive/sd_card_outputs/thick_2.png
+figures/archive/sd_card_outputs/thick_3.png
+figures/archive/sd_card_outputs/thick_4.png
+figures/archive/sd_card_outputs/thickness_vs._wetzler_deformation_level.png
+figures/archive/sd_card_outputs/vort_delta_1.png
+figures/archive/sd_card_outputs/vort_delta_1_2_3_4.png
+figures/archive/sd_card_outputs/vort_delta_2.png
+figures/archive/sd_card_outputs/vort_delta_3.png
+figures/archive/sd_card_outputs/vort_delta_4.png
+requirements.txt
+scripts/horizontal_section_hit_probability.py
+scripts/icdp_5017_event_rate_figures.py
+scripts/icdp_5017_probability_model.py
+scripts/legacy_exploratory/amplitude_response_analysis_legacy.py
+scripts/legacy_exploratory/attenuation_toy_model.py
+scripts/legacy_exploratory/correlation_wavenumber_distance_analysis.py
+scripts/legacy_exploratory/frequency_analysis_v2_legacy.py
+scripts/legacy_exploratory/frequency_analysis_v3_legacy.py
+scripts/legacy_exploratory/horizontal_deformation_degree_distribution.py
+scripts/legacy_exploratory/horizontal_hit_probability_nonlinear_fit.py
+scripts/legacy_exploratory/horizontal_hit_probability_theory_fit.py
+scripts/legacy_exploratory/horizontal_section_full_legacy_analysis.py
+scripts/legacy_exploratory/icdp_binomial_hit_test.py
+scripts/legacy_exploratory/icdp_poisson_count_model.py
+scripts/legacy_exploratory/outcrop_bootstrap_count_model.py
+scripts/legacy_exploratory/outcrop_coordinate_map_contextily.py
+scripts/legacy_exploratory/outcrop_frequency_analysis.py
+scripts/legacy_exploratory/outcrop_location_map_pygmt.py
+scripts/legacy_exploratory/outcrop_raw_signal_analysis.py
+scripts/legacy_exploratory/poisson_probability_toy_model.py
+scripts/legacy_exploratory/stratigraphy_plot_maker.py
+scripts/legacy_exploratory/thesis_map_generation.py
+scripts/legacy_exploratory/thesis_summary_figures.py
+scripts/legacy_exploratory/vertical_boxcar_frequency_analysis.py
+scripts/linear_missing_seismite_regression_model.py
+scripts/outcrop_correlation_distance_analysis.py
+scripts/sedimentation_rate_age_depth_model.py
+scripts/stratigraphic_boxcar_plotting.py
+scripts/vertical_boxcar_utilities.py
+scripts/vertical_deformation_fraction_analysis.py

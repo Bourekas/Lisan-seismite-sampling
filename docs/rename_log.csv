@@ -1,0 +1,61 @@
+category,original_path,new_path
+main,Lisan-seismite-sampling-cleaned/scripts/boxfunction_v1.py,scripts/vertical_boxcar_utilities.py
+main,Lisan-seismite-sampling-cleaned/scripts/correlation_vs_distance.py,scripts/outcrop_correlation_distance_analysis.py
+main,Lisan-seismite-sampling-cleaned/scripts/horizontal_hit_miss_analysis.py,scripts/horizontal_section_hit_probability.py
+main,Lisan-seismite-sampling-cleaned/scripts/icdp_5017_figures.py,scripts/icdp_5017_event_rate_figures.py
+main,Lisan-seismite-sampling-cleaned/scripts/icdp_probability_analysis.py,scripts/icdp_5017_probability_model.py
+main,Lisan-seismite-sampling-cleaned/scripts/outplot.py,scripts/stratigraphic_boxcar_plotting.py
+main,Lisan-seismite-sampling-cleaned/scripts/sed_rate_calculation.py,scripts/sedimentation_rate_age_depth_model.py
+main,Lisan-seismite-sampling-cleaned/scripts/vertical_relative_part.py,scripts/vertical_deformation_fraction_analysis.py
+main,things from my sd card/missing_seismites.py,scripts/linear_missing_seismite_regression_model.py
+legacy_exploratory,things from my sd card/Horizontal analysis,scripts/legacy_exploratory/horizontal_section_full_legacy_analysis.py
+legacy_exploratory,things from my sd card/amp1_analysis.py,scripts/legacy_exploratory/amplitude_response_analysis_legacy.py
+legacy_exploratory,things from my sd card/attenuation.py,scripts/legacy_exploratory/attenuation_toy_model.py
+legacy_exploratory,things from my sd card/bootstraping modle.py,scripts/legacy_exploratory/outcrop_bootstrap_count_model.py
+legacy_exploratory,things from my sd card/correlation Vs wave number idstace.py,scripts/legacy_exploratory/correlation_wavenumber_distance_analysis.py
+legacy_exploratory,things from my sd card/deformation degree distribution in horizontal section.py,scripts/legacy_exploratory/horizontal_deformation_degree_distribution.py
+legacy_exploratory,things from my sd card/feqanal.V3.py,scripts/legacy_exploratory/frequency_analysis_v3_legacy.py
+legacy_exploratory,things from my sd card/fit all horizontals with theory.py,scripts/legacy_exploratory/horizontal_hit_probability_theory_fit.py
+legacy_exploratory,things from my sd card/freqanalV2.py,scripts/legacy_exploratory/frequency_analysis_v2_legacy.py
+legacy_exploratory,things from my sd card/fuckkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.py,scripts/legacy_exploratory/icdp_binomial_hit_test.py
+legacy_exploratory,things from my sd card/hotizontal probability fit .py,scripts/legacy_exploratory/horizontal_hit_probability_nonlinear_fit.py
+legacy_exploratory,things from my sd card/maps for outcrops.py,scripts/legacy_exploratory/outcrop_location_map_pygmt.py
+legacy_exploratory,things from my sd card/maps for thesis.py,scripts/legacy_exploratory/thesis_map_generation.py
+legacy_exploratory,things from my sd card/maps.py,scripts/legacy_exploratory/outcrop_coordinate_map_contextily.py
+legacy_exploratory,things from my sd card/outcrop raw analysis.py,scripts/legacy_exploratory/outcrop_raw_signal_analysis.py
+legacy_exploratory,things from my sd card/outcrop_freq_analysis.py,scripts/legacy_exploratory/outcrop_frequency_analysis.py
+legacy_exploratory,things from my sd card/poisson model for icdp core.py,scripts/legacy_exploratory/icdp_poisson_count_model.py
+legacy_exploratory,things from my sd card/porpbmodel.py,scripts/legacy_exploratory/poisson_probability_toy_model.py
+legacy_exploratory,things from my sd card/stratigraphy maker.py,scripts/legacy_exploratory/stratigraphy_plot_maker.py
+legacy_exploratory,things from my sd card/thesis figures.py,scripts/legacy_exploratory/thesis_summary_figures.py
+legacy_exploratory,things from my sd card/verticalbox.py,scripts/legacy_exploratory/vertical_boxcar_frequency_analysis.py
+result_archive,things from my sd card/orbital_simulation.mp4,figures/archive/sd_card_outputs/orbital_simulation.mp4
+result_archive,things from my sd card/outcrop 4 box time sirese.png,figures/archive/sd_card_outputs/outcrop_4_box_time_sirese.png
+result_archive,things from my sd card/outcrop 4 delta time.png,figures/archive/sd_card_outputs/outcrop_4_delta_time.png
+result_archive,things from my sd card/power 1.png,figures/archive/sd_card_outputs/power_1.png
+result_archive,things from my sd card/power 2.png,figures/archive/sd_card_outputs/power_2.png
+result_archive,things from my sd card/power 3.png,figures/archive/sd_card_outputs/power_3.png
+result_archive,things from my sd card/power4.png,figures/archive/sd_card_outputs/power4.png
+result_archive,things from my sd card/recurrance times outcrops 1- 4.png,figures/archive/sd_card_outputs/recurrance_times_outcrops_1_4.png
+result_archive,things from my sd card/spectral 4.png,figures/archive/sd_card_outputs/spectral_4.png
+result_archive,things from my sd card/thick 1.png,figures/archive/sd_card_outputs/thick_1.png
+result_archive,things from my sd card/thick 2.png,figures/archive/sd_card_outputs/thick_2.png
+result_archive,things from my sd card/thick 3.png,figures/archive/sd_card_outputs/thick_3.png
+result_archive,things from my sd card/thick 4.png,figures/archive/sd_card_outputs/thick_4.png
+result_archive,things from my sd card/thickness Vs. wetzler deformation level.png,figures/archive/sd_card_outputs/thickness_vs._wetzler_deformation_level.png
+result_archive,"things from my sd card/vort delta 1,2,3,4.png",figures/archive/sd_card_outputs/vort_delta_1_2_3_4.png
+result_archive,things from my sd card/vort delta 1.png,figures/archive/sd_card_outputs/vort_delta_1.png
+result_archive,things from my sd card/vort delta 2.png,figures/archive/sd_card_outputs/vort_delta_2.png
+result_archive,things from my sd card/vort delta 3.png,figures/archive/sd_card_outputs/vort_delta_3.png
+result_archive,things from my sd card/vort delta 4.png,figures/archive/sd_card_outputs/vort_delta_4.png
+figure,figures/archive/probabalistic and linear regression model/model wieghts with icdp .png,figures/archive/probabilistic_linear_regression_model/linear_model_weights_with_icdp.png
+figure,figures/archive/probabalistic and linear regression model/regression_model_R2_0913.png,figures/archive/probabilistic_linear_regression_model/linear_regression_fit_quality_R2_0913.png
+figure,figures/archive/probabalistic and linear regression model/TRUTHHHHHHHH NICE PLOT.png,figures/archive/probabilistic_linear_regression_model/predicted_vs_observed_final.png
+figure,figures/archive/probabalistic and linear regression model/R^2 = 0.858 with icdp.png,figures/archive/probabilistic_linear_regression_model/linear_regression_R2_0858_with_icdp.png
+figure,figures/archive/probabalistic and linear regression model/R^2 = 0.849 without icdp.png,figures/archive/probabilistic_linear_regression_model/linear_regression_R2_0849_without_icdp.png
+figure,figures/archive/probabalistic and linear regression model/nice plot with icdp.png,figures/archive/probabilistic_linear_regression_model/model_fit_with_icdp.png
+figure,figures/archive/probabalistic and linear regression model/nice plot with out icdp.png,figures/archive/probabilistic_linear_regression_model/model_fit_without_icdp.png
+figure,figures/archive/probabalistic and linear regression model/all2 rivht.png,figures/archive/probabilistic_linear_regression_model/all_model_components_corrected.png
+figure,figures/archive/probabalistic and linear regression model/missedVsfound.png,figures/archive/probabilistic_linear_regression_model/missed_vs_found.png
+figure,figures/archive/probabalistic and linear regression model/modelVs real.png,figures/archive/probabilistic_linear_regression_model/model_vs_observed.png
+figure,figures/archive/probabalistic and linear regression model/seismite count law.png,figures/archive/probabilistic_linear_regression_model/seismite_count_law.png

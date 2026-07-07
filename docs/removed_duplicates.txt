@@ -1,0 +1,11 @@
+raw/boxfunctionV1.py -- duplicate of scripts/vertical_boxcar_utilities.py
+raw/correlation Vs distance.py -- duplicate of scripts/outcrop_correlation_distance_analysis.py
+raw/Horizontal analysis but small and organized.py -- duplicate of scripts/horizontal_section_hit_probability.py
+raw/ICDP5017figs.py -- duplicate of scripts/icdp_5017_event_rate_figures.py
+raw/ICDPprobability .py -- duplicate of scripts/icdp_5017_probability_model.py
+raw/outplot.py -- older/longer exploratory version of scripts/stratigraphic_boxcar_plotting.py; functionality kept in main script
+raw/sed_rate_calculation.py -- duplicate of scripts/sedimentation_rate_age_depth_model.py
+raw/verticalrelativepart.py -- duplicate of scripts/vertical_deformation_fraction_analysis.py
+figures/archive/probabilistic_linear_regression_model/Truthhhh with R^2 = 0.913(35% missing when all features on avg ).png -- exact duplicate of linear_regression_fit_quality_R2_0913.png
+scripts/__init__.py -- exact duplicate of figures/archive/probabilistic_linear_regression_model/linear_model_weights_with_icdp.png
+scripts/legacy_exploratory/__init__.py -- exact duplicate of figures/archive/probabilistic_linear_regression_model/linear_model_weights_with_icdp.png
