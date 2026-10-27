@@ -14,78 +14,151 @@ from scipy.stats import linregress
 from scipy.optimize import curve_fit
 
 def table_to_directory(filepath):
+    """Read measured columns by their own headers; keep missing values missing.
 
+    Numeric units remain those of the CSV. Thickness is also returned in metres
+    for compatibility. The sole headerless file, outcrop 10, uses its documented
+    eight-column layout. No other headerless layout is guessed.
     """
-    Converts a table in CSV format into a structured directory format.
-    Additionally, extracts the geographical coordinates of the outcrop if available.
-    
-    Returns a list of layer‐dicts, each containing a "coordinates" key (same for all layers).
-    """
-    if not os.path.exists(filepath):
-        raise FileNotFoundError(f"Error: The file '{filepath}' does not exist!")
-    
-    df = pd.read_csv(filepath, dtype=str)
-    outcrop_directory = []
+    import csv
+    import re
+
+    def normalize(value):
+        return " ".join(str(value).lower().replace("\ufeff", "").split())
+
+    def field_for(header):
+        h = normalize(header)
+        if h == "thickness (cm)": return "thickness_cm"
+        if h.startswith("type of pack"): return "pack_type"
+        if h == "l (lamina/cm)": return "L_lamina_per_cm"
+        if h == "b/d": return "B_over_D"
+        if h.startswith("vorticity"): return "vorticity"
+        if h.startswith("dip of constraining layer"): return "dip_constraining_deg"
+        if h == "length (cm)": return "length_cm"
+        if "vergence" in h and "deg" in h: return "avg_vergence_deg"
+        if h.startswith("depth of bottom in core") and "(m)" in h: return "depth_bottom_m"
+        return None
+
+    def number(raw):
+        # Field-approved conventions: annotations do not alter numeric values;
+        # hyphen-separated measurements denote their arithmetic mean.
+        text = str(raw).strip().lstrip("~").rstrip("*").strip()
+        numeric = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+        separator = r"\s*[-\u2013\u2014]\s*"
+        match = re.fullmatch(rf"({numeric})((?:{separator}{numeric})+)", text)
+        if match:
+            values = [float(match.group(1))]
+            tail = match.group(2)
+            while tail:
+                item = re.match(rf"{separator}({numeric})", tail)
+                values.append(float(item.group(1)))
+                tail = tail[item.end():]
+            value = sum(values) / len(values)
+        else:
+            try:
+                value = float(text)
+            except (ValueError, TypeError):
+                return None
+        return value if np.isfinite(value) else None
+
+    with open(filepath, encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.reader(handle))
+    if len(rows) < 2:
+        raise ValueError(f"Missing metadata in {filepath}")
+    metadata_map = {normalize(h): i for i, h in enumerate(rows[0]) if h.strip()}
+    metadata = rows[1]
+    def meta(name):
+        i = metadata_map.get(name)
+        return metadata[i].strip() if i is not None and i < len(metadata) else None
+    outcrop_number = meta("outcrop number")
+    coordinates = meta("coordinates")
+    if not outcrop_number:
+        raise ValueError(f"Missing outcrop identifier in {filepath}")
+
+    mapping = None
+    mapping_source = "measurement header"
+    if outcrop_number == "10" and not any(
+            row and normalize(row[0]) == "thickness (cm)" for row in rows[2:]):
+        mapping = dict(enumerate([
+            "thickness_cm", "pack_type", "L_lamina_per_cm", "B_over_D",
+            "vorticity", "dip_constraining_deg", "length_cm", "avg_vergence_deg",
+        ]))
+        mapping_source = "explicit outcrop-10 layout (header absent)"
+
+    numeric_fields = ["thickness_cm", "L_lamina_per_cm", "B_over_D", "vorticity",
+                      "dip_constraining_deg", "length_cm", "avg_vergence_deg", "depth_bottom_m"]
     section = None
-
-        # Extract the outcrop number (if any)
-    outcrop_number = None
-    if "Outcrop number" in df.columns:
-        coord_series = df["Outcrop number"].dropna()
-        if not coord_series.empty:
-            raw = coord_series.iloc[0]
-            outcrop_number = raw.strip() if isinstance(raw, str) else str(raw)
-
-    # -------------- Extract the coordinate string (if any) --------------
-    coordinates = None
-    if "Coordinates" in df.columns:
-        coord_series = df["Coordinates"].dropna()
-        if not coord_series.empty:
-            coordinates = coord_series.iloc[0].strip()
-    # ---------------------------------------------------------------------
-
-    for index, row in df.iterrows():
-        # Detect a “Section number: …” header row
-        if isinstance(row[0], str) and "Section number" in row[0]:
-            section = row[0]
+    layers = []
+    pending_issues = []
+    for row_number, row in enumerate(rows[2:], start=3):
+        if not row or not any(cell.strip() for cell in row): continue
+        if normalize(row[0]).startswith("section"):
+            section = row[0].strip()
             continue
-
-        # Parse thickness (cm → m)
-        try:
-            thickness = float(row[0]) * 1e-2
-        except ValueError:
+        if normalize(row[0]) == "thickness (cm)":
+            mapping = {}
+            for i, header in enumerate(row):
+                key = field_for(header)
+                if key:
+                    if key in mapping.values():
+                        raise ValueError(f"Duplicate measurement {key} in {filepath}, row {row_number}")
+                    mapping[i] = key
+                elif header.strip():
+                    raise ValueError(f"Unknown measurement header {header!r} in {filepath}, row {row_number}")
+            if not {"thickness_cm", "pack_type"}.issubset(mapping.values()):
+                raise ValueError(f"Missing thickness/type header in {filepath}")
+            mapping_source = "measurement header"
             continue
-
-        # Parse vorticity from column index 4 (if present)
-        try:
-            vorticity = float(row[4]) if row[4] is not None else None
-        except (ValueError, IndexError):
-            vorticity = None
-
-        # Identify layer type
-        if "Gypsum" in str(row[1]):
+        if mapping is None:
+            raise ValueError(f"No measurement header for {filepath}, row {row_number}")
+        if len(row) != max(mapping) + 1:
+            raise ValueError(f"Unexpected column count in {filepath}, row {row_number}")
+        raw_fields = {key: row[i].strip() for i, key in mapping.items()}
+        pack_type = raw_fields.get("pack_type", "")
+        if "Gypsum" in pack_type:
             name, color, hatch = "Gypsum", "darkgoldenrod", "--"
-        elif "Conglomerate" in str(row[1]):
+        elif "Conglomerate" in pack_type:
             name, color, hatch = "Conglomerate", "lightgray", ".."
-        elif "L" in str(row[1]):
+        elif pack_type in ("L", "L+G"):
             name, color, hatch = "Aragonite-detritus varves", "darkkhaki", "--"
-        elif "S." in str(row[1]) or "SA" in str(row[1]):
+        elif re.match(r"^(S\.|SA)", pack_type):
             name, color, hatch = "Deformation layer", "palegoldenrod", "//"
         else:
+            pending_issues.append(f"row {row_number}: unknown layer type {pack_type!r}; skipped")
             continue
-
-        outcrop_directory.append({
-            "section": section,
-            "name": name,
-            "thickness": thickness,
-            "vorticity": vorticity,
-            "color": color,
-            "hatch": hatch,
-            "coordinates": coordinates,   # same string for every layer
-            "outcrop_number": outcrop_number
+        values = {key: number(raw_fields.get(key)) for key in numeric_fields}
+        issues = []
+        range_conversions = {}
+        for key, raw in raw_fields.items():
+            if key != "pack_type" and values[key] is not None:
+                try:
+                    float(raw)
+                except (ValueError, TypeError):
+                    range_conversions[key] = {"raw": raw, "midpoint": values[key]}
+        for key, raw in raw_fields.items():
+            if key != "pack_type" and values[key] is None and raw.lower() not in ("", "-", "_", "nan", "none"):
+                issues.append(f"{key}: unparsed {raw!r}")
+        if values["thickness_cm"] is None or values["thickness_cm"] <= 0:
+            pending_issues.append(f"row {row_number}: invalid thickness {raw_fields.get('thickness_cm')!r}; skipped")
+            continue
+        if values["L_lamina_per_cm"] is not None and values["L_lamina_per_cm"] <= 0:
+            issues.append("L_lamina_per_cm: nonpositive measurement left missing")
+            values["L_lamina_per_cm"] = None
+        layers.append({
+            "section": section, "name": name, "color": color, "hatch": hatch,
+            "coordinates": coordinates, "outcrop_number": outcrop_number,
+            "pack_type": pack_type, "thickness": values["thickness_cm"] * 1e-2,
+            **values,
+            "source_file": str(filepath), "source_csv_row": row_number,
+            "column_mapping_source": mapping_source,
+            "raw_fields": raw_fields, "parse_issues": issues,
+            "range_conversions": range_conversions,
         })
-    
-    return outcrop_directory
+    if pending_issues:
+        import warnings
+        warnings.warn(f"{filepath}: " + "; ".join(pending_issues), stacklevel=2)
+    return layers
+
 
 def outplot(layers, outcrop_title, fig_dir):
     """

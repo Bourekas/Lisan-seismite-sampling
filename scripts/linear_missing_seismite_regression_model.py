@@ -1,3 +1,20 @@
+from pathlib import Path
+import argparse
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description="Run the missing-seismite regression and export weights.")
+parser.add_argument("--data-dir", type=Path, default=ROOT / "data" / "outcrop_data_files")
+parser.add_argument("--output-dir", type=Path, default=ROOT / "results" / "linear_regression")
+parser.add_argument("--no-show", action="store_true", help="Run without opening plot windows.")
+args = parser.parse_args()
+args.output_dir.mkdir(parents=True, exist_ok=True)
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+if args.no_show:
+    import matplotlib
+    matplotlib.use("Agg")
+
 import stratigraphic_boxcar_plotting as op
 import os
 import numpy as np
@@ -145,8 +162,7 @@ def get_rho_with_neighbors(trace, idx, mld, mls_std):
 #  1. Load outcrops and compute global lamina-density stats
 # ============================================================
 
-data_dir = r"I:\Lisan\outcrop data files" #pc
-#data_dir=r"D:\Lisan\outcrop data files" #laptop
+data_dir = str(args.data_dir)
 
 files = [
     os.path.join(data_dir, fn)
@@ -625,7 +641,10 @@ h2, l2 = ax_len.get_legend_handles_labels()
 ax_pct.legend(h1 + h2, l1 + l2, loc='upper left', fontsize=8)
 
 plt.tight_layout()
-plt.show()
+if args.no_show:
+    plt.close("all")
+else:
+    plt.show()
 
 
 
@@ -857,6 +876,8 @@ pipe = Pipeline([
 
 pipe.fit(X.values, y)
 
+# Imputation can drop predictors that have no measurements in any outcrop.
+fitted_names = pipe.named_steps["imputer"].get_feature_names_out(X.columns)
 coefs = pipe.named_steps["linreg"].coef_
 intercept = pipe.named_steps["linreg"].intercept_
 r2 = pipe.score(X.values, y)
@@ -865,8 +886,23 @@ print("\nLinear regression on % missing (lamina units)")
 print(f"R^2 = {r2:.3f}")
 print(f"Intercept = {intercept:.2f} (% missing when all features are at their mean)\n")
 
-for name, coef in zip(X.columns, coefs):
-    print(f"{name:28s}: {coef:+.2f}  (% change per 1σ increase)")
+for name, coef in zip(fitted_names, coefs):
+    print(f"{name:28s}: {coef:+.2f}  (percentage-point change per 1σ increase)")
+
+# Print and save the fitted weights for this regression block.
+weights_table = pd.DataFrame({
+    "predictor": list(fitted_names) + ["intercept"],
+    "weight": list(coefs) + [intercept],
+})
+print("\nRegression weights table:")
+print(weights_table.to_string(index=False, float_format=lambda value: f"{value:+.6f}"))
+weights_csv_path = os.path.join(
+    str(args.output_dir),
+    "linear_regression_weights_block_1.csv",
+)
+weights_table.to_csv(weights_csv_path, index=False)
+print(f"Weights saved to: {weights_csv_path}")
+
 
 # ----------------------------------------
 # Diagnostic plot: predicted vs observed
@@ -883,7 +919,10 @@ plt.ylabel("Predicted % missing")
 plt.title("Linear regression fit quality")
 plt.grid(True, alpha=0.3)
 plt.tight_layout()
-plt.show()
+if args.no_show:
+    plt.close("all")
+else:
+    plt.show()
 
 
 
@@ -937,7 +976,7 @@ def get_rho_with_neighbors(trace, idx, mld, mls_std):
 #  1. Load outcrops and compute global lamina-density stats
 # ============================================================
 
-data_dir = r"I:\Lisan\outcrop data files"  # PC
+data_dir = str(args.data_dir)
 # data_dir = r"D:\Lisan\outcrop data files"  # laptop
 
 files = [
@@ -1347,7 +1386,10 @@ h2, l2 = ax_len.get_legend_handles_labels()
 ax_pct.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=8)
 
 plt.tight_layout()
-plt.show()
+if args.no_show:
+    plt.close("all")
+else:
+    plt.show()
 
 
 # ============================================================
@@ -1511,6 +1553,8 @@ pipe = Pipeline([
 
 pipe.fit(X.values, y)
 
+# Imputation can drop predictors that have no measurements in any outcrop.
+fitted_names = pipe.named_steps["imputer"].get_feature_names_out(X.columns)
 coefs = pipe.named_steps["linreg"].coef_
 intercept = pipe.named_steps["linreg"].intercept_
 r2 = pipe.score(X.values, y)
@@ -1518,8 +1562,23 @@ r2 = pipe.score(X.values, y)
 print("\nLinear regression on % missing (lamina units)")
 print(f"R^2 = {r2:.3f}")
 print(f"Intercept = {intercept:.2f}\n")
-for name, coef in zip(X.columns, coefs):
-    print(f"{name:28s}: {coef:+.2f}  (% change per 1σ increase)")
+for name, coef in zip(fitted_names, coefs):
+    print(f"{name:28s}: {coef:+.2f}  (percentage-point change per 1σ increase)")
+
+# Print and save the fitted weights for this regression block.
+weights_table = pd.DataFrame({
+    "predictor": list(fitted_names) + ["intercept"],
+    "weight": list(coefs) + [intercept],
+})
+print("\nRegression weights table:")
+print(weights_table.to_string(index=False, float_format=lambda value: f"{value:+.6f}"))
+weights_csv_path = os.path.join(
+    str(args.output_dir),
+    "linear_regression_weights_block_2.csv",
+)
+weights_table.to_csv(weights_csv_path, index=False)
+print(f"Weights saved to: {weights_csv_path}")
+
 
 y_pred = pipe.predict(X.values)
 
@@ -1532,4 +1591,7 @@ plt.ylabel("Predicted % missing")
 plt.title("Linear regression fit quality")
 plt.grid(True, alpha=0.3)
 plt.tight_layout()
-plt.show()
+if args.no_show:
+    plt.close("all")
+else:
+    plt.show()
